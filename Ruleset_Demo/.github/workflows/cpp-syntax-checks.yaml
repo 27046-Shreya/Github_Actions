@@ -1,0 +1,34 @@
+name: C++ Validation
+
+on:
+  pull_request:
+    branches:
+      - main
+
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  cpp-checks:
+    name: cpp-syntax-checks
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Check C++ syntax
+        run: g++ -std=c++17 -Wall -Wextra -Werror -fsyntax-only main.cpp
+
+      - name: Compile C++ program
+        run: g++ -std=c++17 -Wall -Wextra -Werror main.cpp -o app
+
+      - name: Run program
+        run: ./app
+
+      - name: Run clang-tidy
+        run: clang-tidy main.cpp -- -std=c++17
