@@ -13,7 +13,7 @@ permissions:
   contents: read
 
 jobs:
-  cpp-checks:
+  cpp-syntax-checks:
     name: cpp-syntax-checks
     runs-on: ubuntu-latest
 
