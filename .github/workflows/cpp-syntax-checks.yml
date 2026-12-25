@@ -42,3 +42,5 @@ jobs:
         shell : bash
         run : |
           echo "${{github.sha}}"
+          echo "${{github.head_ref}}"
+          echo "${{github.base_ref}}"
