@@ -37,3 +37,8 @@ jobs:
             echo "Validating $file"
             g++ -std=c++17 -Wall -Wextra -Werror -fsyntax-only "$file"
           done <<< "$files"
+
+      - name : Diagnostics
+        shell : bash
+        run : |
+          echo "${{github.sha}}"
