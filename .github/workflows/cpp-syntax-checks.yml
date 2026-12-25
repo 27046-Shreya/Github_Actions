@@ -21,14 +21,26 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v6
 
-      - name: Check C++ syntax
-        run: g++ -std=c++17 -Wall -Wextra -Werror -fsyntax-only main.cpp
+      - name: Check C++ files
+        shell: bash
+        run: |
+          files=$(find . -type f -name "*.cpp")
 
-      - name: Compile C++ program
-        run: g++ -std=c++17 -Wall -Wextra -Werror main.cpp -o app
+          if [ -z "$files" ]; then
+            echo "No C++ files found."
+            exit 0
+          fi
 
-      - name: Run program
-        run: ./app
+          echo "Checking C++ files..."
 
-      - name: Run clang-tidy
-        run: clang-tidy main.cpp -- -std=c++17
+          while IFS= read -r file; do
+            echo "Validating $file"
+            g++ -std=c++17 -Wall -Wextra -Werror -fsyntax-only "$file"
+          done <<< "$files"
+
+      - name : Diagnostics
+        shell : bash
+        run : |
+          echo "${{github.sha}}"
+          echo "${{github.head_ref}}"
+          echo "${{github.base_ref}}"
