@@ -38,9 +38,22 @@ jobs:
             g++ -std=c++17 -Wall -Wextra -Werror -fsyntax-only "$file"
           done <<< "$files"
 
-      - name : Diagnostics
-        shell : bash
-        run : |
-          echo "${{github.sha}}"
-          echo "${{github.head_ref}}"
-          echo "${{github.base_ref}}"
+      - name: Investigate Git references
+        shell: bash
+        run: |
+          echo "GitHub SHA: ${{ github.sha }}"
+          echo "Current checkout SHA:"
+          git rev-parse HEAD
+          echo "Current branch:"
+          git branch --show-current
+          echo "Git references:"
+          git log -3 --oneline
+
+      - name: Investigate PR references
+        shell: bash
+        run: |
+          echo "Event: ${{ github.event_name }}"
+          echo "Reference: ${{ github.ref }}"
+          echo "SHA: ${{ github.sha }}"
+          echo "PR head SHA: ${{ github.event.pull_request.head.sha }}"
+          echo "PR base SHA: ${{ github.event.pull_request.base.sha }}"
